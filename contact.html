@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — The FAM Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<style>
+  /* ============== SUBPAGE STYLES ============== */
+  .sub-hero{padding:200px 32px 80px;max-width:1400px;margin:0 auto;position:relative}
+  @media(min-width:980px){.sub-hero{padding:240px 96px 120px}}
+  .sub-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;
+    padding-bottom:18px;border-bottom:1px solid var(--gold-20);
+  }
+  .sub-title{font-family:'Inter',sans-serif;font-weight:900;color:var(--gold);
+    font-size:clamp(72px, 12vw, 200px);line-height:0.85;letter-spacing:-0.05em;text-transform:uppercase;
+    margin-bottom:40px;
+  }
+  .sub-title.text-reveal{line-height:0.85;overflow:visible}
+  .sub-title.text-reveal > .inner{display:block;line-height:0.85}
+  .sub-lede{max-width:640px;color:rgba(255,255,255,0.75);font-size:18px;line-height:1.55;font-weight:300}
+
+  .sub-list{padding:80px 32px;max-width:1400px;margin:0 auto}
+  @media(min-width:980px){.sub-list{padding:80px 96px}}
+  .sub-list-head{display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:24px;border-bottom:1px solid var(--gold-20);margin-bottom:48px;
+  }
+  .sub-list-head .kicker{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:24px}
+  .sub-list-head .meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.32em;color:var(--gold-50);text-transform:uppercase}
+
+  /* ATHLETE / PERSON GRIDS */
+  .athletes-grid, .people-grid{display:grid;grid-template-columns:1fr;gap:48px 40px}
+  @media(min-width:680px){.athletes-grid, .people-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1080px){.athletes-grid, .people-grid{grid-template-columns:repeat(3,1fr)}}
+
+  .athlete, .person{display:flex;flex-direction:column;color:#fff;text-decoration:none}
+  .athlete .ph, .person .ph{aspect-ratio:3/4;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);
+    filter:grayscale(100%) contrast(110%);overflow:hidden;position:relative;
+    transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .athlete:hover .ph{transform:scale(1.03)}
+  .athlete .ph::before, .person .ph::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 6px);
+  }
+  .athlete .ph .silhouette, .person .ph .silhouette{position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 28% 18% at 50% 28%, rgba(255,255,255,0.22), transparent 65%),
+      radial-gradient(ellipse 46% 32% at 50% 58%, rgba(255,255,255,0.14), transparent 70%),
+      radial-gradient(ellipse 70% 30% at 50% 92%, rgba(0,0,0,0.6), transparent 70%);
+  }
+  .athlete .row1, .person .row1{display:flex;justify-content:space-between;
+    padding:18px 0 6px;border-top:1px solid var(--gold);margin-top:0;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.28em;color:var(--gold-50);text-transform:uppercase;
+  }
+  .athlete .name, .person .name{font-family:'Inter',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.01em;color:#fff;text-transform:uppercase;margin-top:8px;transition:color .3s ease}
+  .athlete:hover .name{color:var(--gold)}
+  .athlete .pos, .person .title{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:15px;margin-top:6px}
+  .athlete .deals, .person .bio{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-top:10px;line-height:1.6}
+
+  /* DEAL TABLE (NIL) */
+  .deals-table{border-top:1px solid var(--gold-20)}
+  .deal-row{display:grid;grid-template-columns:50px 1.4fr 1.4fr 1.6fr 0.8fr 0.8fr;gap:24px;
+    padding:22px 0;border-bottom:1px solid var(--gold-10);align-items:center;text-transform:uppercase;
+  }
+  .deal-row .cell{font-family:'Inter',sans-serif;font-size:14px;letter-spacing:0.02em}
+  .deal-row .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-50);letter-spacing:0.2em}
+  .deal-row .name{font-weight:800;color:#fff;font-size:16px;letter-spacing:-0.005em}
+  .deal-row .brand{color:var(--gold);font-weight:600;letter-spacing:0.05em}
+  .deal-row .cat{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,0.7);text-transform:none;font-size:14px}
+  .deal-row .term{color:rgba(255,255,255,0.55);font-size:12px;letter-spacing:0.16em}
+  .deal-row .val{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:13px;letter-spacing:0.1em;text-align:right}
+  @media(max-width:880px){
+    .deal-row{grid-template-columns:30px 1fr auto;gap:14px}
+    .deal-row .cat, .deal-row .term{display:none}
+    .deal-row .val{grid-column:3}
+    .deal-row .brand{grid-column:2;font-size:13px;color:rgba(255,255,255,0.7)}
+    .deal-row .name{grid-column:2;grid-row:1}
+    .deal-row .num{grid-row:1 / span 2}
+  }
+
+  /* STATS (BASEBALL) */
+  .sub-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+    margin:80px 32px 0;border:1px solid var(--gold-20);
+  }
+  @media(min-width:980px){.sub-stats{margin:80px 96px 0;grid-template-columns:repeat(4,1fr)}}
+  .sub-stats .stat{padding:48px 32px;border-right:1px solid var(--gold-10);border-bottom:1px solid var(--gold-10);min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .sub-stats .stat:last-child{border-right:none}
+  .sub-stats .stat .big{font-family:'Inter',sans-serif;font-weight:900;color:var(--gold);font-size:clamp(48px,6vw,96px);line-height:0.9;letter-spacing:-0.04em}
+  .sub-stats .stat .big sup{font-size:0.28em;vertical-align:top;margin-left:2px;font-family:'JetBrains Mono',monospace;font-weight:300;letter-spacing:0.05em}
+  .sub-stats .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.28em;color:rgba(255,255,255,0.6);text-transform:uppercase}
+
+  /* CTA */
+  .sub-cta{padding:160px 32px;max-width:1400px;margin:0 auto;text-align:center}
+  @media(min-width:980px){.sub-cta{padding:200px 96px}}
+  .sub-cta .kicker{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:22px;margin-bottom:32px}
+  .sub-cta h2{font-family:'Inter',sans-serif;font-weight:900;color:var(--gold);text-transform:uppercase;
+    font-size:clamp(56px,10vw,160px);line-height:0.85;letter-spacing:-0.045em;
+  }
+  .sub-cta .button{margin-top:48px;display:inline-flex;align-items:center;gap:18px;
+    border:1px solid var(--gold);padding:22px 28px;color:var(--gold);text-decoration:none;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;
+    transition:background .35s ease, color .35s ease;
+  }
+  .sub-cta .button:hover{background:var(--gold);color:#070707}
+
+  /* CONTACT */
+  .contact-grid{padding:40px 32px 80px;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:64px}
+  @media(min-width:980px){.contact-grid{padding:40px 96px 120px;grid-template-columns:1fr 1.2fr;gap:96px}}
+  .contact-col .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;
+    padding-bottom:18px;border-bottom:1px solid var(--gold-20);margin-bottom:32px;
+  }
+  .contact-col .addr{margin-bottom:24px;color:rgba(255,255,255,0.65);font-size:14px;line-height:1.7;font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;text-transform:uppercase}
+  .contact-col .addr b{color:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:13px;letter-spacing:0.2em;display:inline-block;margin-bottom:6px}
+  .email-row{display:flex;justify-content:space-between;align-items:center;
+    padding:20px 0;border-top:1px solid var(--gold-10);text-decoration:none;color:#fff;
+    transition:color .3s ease, padding .35s ease;
+  }
+  .email-row:last-child{border-bottom:1px solid var(--gold-10)}
+  .email-row:hover{color:var(--gold);padding-left:12px}
+  .email-row .t{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;letter-spacing:0.04em;text-transform:uppercase}
+  .email-row .e{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:rgba(255,255,255,0.5);margin-top:4px;text-transform:lowercase}
+  .email-row .arrow{font-family:'Inter',sans-serif;font-size:20px;color:var(--gold)}
+
+  .contact-form{padding:80px 32px 200px;max-width:1400px;margin:0 auto;border-top:1px solid var(--gold-20)}
+  @media(min-width:980px){.contact-form{padding:80px 96px 200px}}
+  .contact-form .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;color:var(--gold);text-transform:uppercase;margin-bottom:48px}
+  .contact-form form{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:880px}
+  .field{display:flex;flex-direction:column}
+  .field.full{grid-column:1 / -1}
+  .field label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.28em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+  .field input, .field select, .field textarea{background:transparent;border:none;border-bottom:1px solid var(--gold-20);
+    color:#fff;font-family:'Inter',sans-serif;font-size:16px;padding:10px 0;outline:none;font-weight:300;
+    transition:border-color .3s ease;
+  }
+  .field select{appearance:none;cursor:pointer;background-image:linear-gradient(135deg, transparent 50%, var(--gold) 50%), linear-gradient(45deg, transparent 50%, var(--gold) 50%);background-position:calc(100% - 14px) 18px, calc(100% - 8px) 18px;background-size:6px 6px;background-repeat:no-repeat}
+  .field select option{background:#0a0a0a;color:#fff}
+  .field textarea{resize:vertical;font-family:'Inter',sans-serif}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold)}
+  .contact-form button.button{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:18px;
+    border:1px solid var(--gold);background:transparent;padding:22px 28px;color:var(--gold);cursor:pointer;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;
+    transition:background .35s ease, color .35s ease;
+  }
+  .contact-form button.button:hover{background:var(--gold);color:#070707}
+  .contact-form .sent{display:none;align-items:center;gap:14px;grid-column:1 / -1;padding:24px;border:1px solid var(--gold);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.28em;text-transform:uppercase}
+</style>
+
+</head>
+<body>
+<!-- LOADING -->
+<div id="loader" aria-hidden="true">
+  <div class="label-top">Est. MMXXVI · The FAM Empire</div>
+  <div class="ring-wrap">
+    <div class="ring a"></div>
+    <div class="ring b"></div>
+    <div class="center-mark"></div>
+  </div>
+  <div class="count" id="count">0%</div>
+  <div class="label">Building Influence — Impact — Legacy</div>
+</div>
+
+<!-- BG LINES -->
+<div class="bg-lines" id="bglines" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -1000 2000 2000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#D4C39B" stroke-width="1" vector-effect="non-scaling-stroke">
+    <circle cx="0" cy="0" r="600" vector-effect="non-scaling-stroke"></circle>
+    <circle cx="0" cy="0" r="850" vector-effect="non-scaling-stroke"></circle>
+    <circle cx="0" cy="0" r="1100" vector-effect="non-scaling-stroke"></circle>
+    <circle cx="0" cy="0" r="1350" vector-effect="non-scaling-stroke"></circle>
+  </svg>
+</div>
+
+<!-- HEADER -->
+<header class="site">
+  <a href="The FAM Empire.html" class="mark"><span class="dot"></span> THE FAM</a>
+  <nav>
+    <a href="wbb-athletes.html">WBB Athletes</a>
+    <a href="nil.html">NIL <span class="navsub">(Hoops/FB)</span></a>
+    <a href="baseball-academy.html">Baseball Academy</a>
+    <a href="the-team.html">The Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="contact.html" class="booking">Request Booking</a>
+</header>
+
+<main>
+
+  <section class="sub-hero">
+    <div class="sub-meta fade-up"><span>N°05 — Contact</span><span>Open for 2026 / 2027</span></div>
+    <h1 class="sub-title text-reveal"><span class="inner">Begin<br>the<br>Conversation.</span></h1>
+    <p class="sub-lede fade-up">For talent representation, brand partnerships, press, and academy inquiries — a short note is enough to start. We respond inside three business days.</p>
+  </section>
+
+  <section class="contact-grid">
+    <div class="contact-col fade-up">
+      <div class="kicker">Offices</div>
+      <div class="addr"><b>New York</b><br>140 Lafayette St, Fl. 6<br>New York, NY 10013</div>
+      <div class="addr"><b>Atlanta</b><br>1240 Peachtree NE, Suite 22<br>Atlanta, GA 30309</div>
+      <div class="addr"><b>Los Angeles</b><br>9255 Sunset Blvd, Fl. 11<br>West Hollywood, CA 90069</div>
+      <div class="addr"><b>Santo Domingo — Academy</b><br>Av. Las Américas, Km 14<br>Santo Domingo, DR</div>
+    </div>
+    <div class="contact-col fade-up">
+      <div class="kicker">Direct</div>
+      <a class="email-row" href="mailto:talent@thefamempire.co"><div><div class="t">Talent &amp; Roster</div><div class="e">talent@thefamempire.co</div></div><span class="arrow">→</span></a>
+      <a class="email-row" href="mailto:brands@thefamempire.co"><div><div class="t">Brand Partnerships</div><div class="e">brands@thefamempire.co</div></div><span class="arrow">→</span></a>
+      <a class="email-row" href="mailto:press@thefamempire.co"><div><div class="t">Press &amp; Editorial</div><div class="e">press@thefamempire.co</div></div><span class="arrow">→</span></a>
+      <a class="email-row" href="mailto:academy@thefamempire.co"><div><div class="t">Baseball Academy</div><div class="e">academy@thefamempire.co</div></div><span class="arrow">→</span></a>
+      <a class="email-row" href="mailto:careers@thefamempire.co"><div><div class="t">Careers</div><div class="e">careers@thefamempire.co</div></div><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+  <section class="contact-form fade-up">
+    <div class="kicker">Request a meeting</div>
+    <form onsubmit="event.preventDefault(); this.querySelector('.sent').style.display='flex'; this.querySelector('button[type=submit]').style.display='none';">
+      <div class="field"><label>Name</label><input type="text" placeholder="—" required></div>
+      <div class="field"><label>Organization</label><input type="text" placeholder="—"></div>
+      <div class="field full"><label>Email</label><input type="email" placeholder="—" required></div>
+      <div class="field full"><label>Reason for outreach</label>
+        <select>
+          <option>Talent representation inquiry</option>
+          <option>Brand partnership</option>
+          <option>Press / editorial</option>
+          <option>Baseball academy</option>
+          <option>Careers</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field full"><label>Message</label><textarea rows="5" placeholder="—" required></textarea></div>
+      <button type="submit" class="button"><span>Send</span><span class="arrow">→</span></button>
+      <div class="sent"><span class="arrow">✓</span><span>Received. We'll respond inside three business days.</span></div>
+    </form>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="cols">
+    <div class="col brand">
+      <div class="word">The FAM Empire,</div>
+      <p>An independent, woman-led agency engineering sport, entertainment, and cultural careers that endure beyond the spotlight.</p>
+      <div class="addr">
+        140 Lafayette St, Fl. 6 — New York<br>
+        1240 Peachtree NE — Atlanta<br>
+        9255 Sunset Blvd — Los Angeles
+      </div>
+    </div>
+    <div class="col">
+      <h4>Talent</h4>
+      <ul>
+        <li><a href="wbb-athletes.html">WBB Athletes</a></li>
+        <li><a href="nil.html">NIL (Hoops/FB)</a></li>
+        <li><a href="baseball-academy.html">Baseball Academy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Agency</h4>
+      <ul>
+        <li><a href="the-team.html">The Team</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="contact.html">Request Booking</a></li>
+        <li><a href="mailto:office@thefamempire.co">office@thefamempire.co</a></li>
+        <li><a href="#">+1 212 555 0140</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="massive" aria-hidden="true">FAM</div>
+
+  <div class="legal">
+    <div>© 2026 The FAM Empire. All rights reserved.</div>
+    <div>SAG-AFTRA franchised · WBCA member</div>
+    <div>NY / ATL / LA / DR</div>
+  </div>
+</footer>
+
+<script>
+  // Counter
+  (function(){
+    var el = document.getElementById('count');
+    if(!el) return;
+    var n = 0;
+    var dur = 1900;
+    var start = performance.now();
+    function tick(t){
+      var p = Math.min(1,(t-start)/dur);
+      var v = Math.floor(p*100);
+      el.textContent = v + '%';
+      if(p<1) requestAnimationFrame(tick);
+      else el.textContent = '100%';
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // Intersection-based reveal
+  (function(){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+
+    document.querySelectorAll('.text-reveal, .fade-up').forEach(function(el){
+      io.observe(el);
+    });
+
+    // Stagger any text-reveal siblings (e.g., hero lines) by index
+    document.querySelectorAll('.hero .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (0.1 + i*0.12) + 's';
+    });
+    document.querySelectorAll('.philosophy .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.18) + 's';
+    });
+    document.querySelectorAll('.cta .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.14) + 's';
+    });
+  })();
+
+  // Scroll-tied rotation on bg lines (no infinite animation)
+  (function(){
+    var svg = document.querySelector('.bg-lines svg');
+    if(!svg) return;
+    var raf = null;
+    function apply(){
+      raf = null;
+      var maxY = (document.body.scrollHeight - window.innerHeight) || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / maxY));
+      var rot = p * 90; // slow quarter-turn across full scroll
+      svg.style.transform = 'translate(-50%,-50%) rotate(' + rot.toFixed(3) + 'deg)';
+    }
+    function onScroll(){
+      if(raf) return;
+      raf = requestAnimationFrame(apply);
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    apply();
+  })();
+
+  // Remove loader from DOM after animation (so it cannot block)
+  setTimeout(function(){
+    var l = document.getElementById('loader');
+    if(l) l.style.display='none';
+  }, 3200);
+</script>
+
+</body>
+</html>

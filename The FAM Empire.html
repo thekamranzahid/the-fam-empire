@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>THE FAM EMPIRE — Sports · Entertainment · Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<template id="__bundler_thumbnail" data-bg-color="#070707">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#070707"/>
+    <!-- Concentric orbits -->
+    <circle cx="600" cy="400" r="220" fill="none" stroke="#C5A880" stroke-width="1.5" opacity="0.35"/>
+    <circle cx="600" cy="400" r="360" fill="none" stroke="#C5A880" stroke-width="1.5" opacity="0.22"/>
+    <circle cx="600" cy="400" r="520" fill="none" stroke="#C5A880" stroke-width="1.5" opacity="0.12"/>
+    <!-- Logo wordmark, italic Playfair-style -->
+    <text x="600" y="415"
+          text-anchor="middle"
+          font-family="'Playfair Display', Georgia, serif"
+          font-style="italic"
+          font-weight="500"
+          font-size="92"
+          fill="#C5A880"
+          letter-spacing="3">THE FAM</text>
+  </svg>
+</template>
+</head>
+<body>
+
+<!-- GLOBAL ORBITS — sweep behind the dark sections, unbroken across the page -->
+<div class="global-orbits" aria-hidden="true">
+  <div class="orbit orbit-1"></div>
+  <div class="orbit orbit-2"></div>
+  <div class="orbit orbit-3"></div>
+</div>
+
+<!-- LOADING -->
+<div id="loader" aria-hidden="true">
+  <div class="label-top">Est. MMXXVI · The FAM Empire</div>
+  <div class="ring-wrap">
+    <div class="ring a"></div>
+    <div class="ring b"></div>
+    <div class="center-mark"></div>
+  </div>
+  <div class="count" id="count">0%</div>
+  <div class="label">Building Influence — Impact — Legacy</div>
+</div>
+
+<!-- HEADER -->
+<header class="site" id="site-header">
+  <div class="hdr-col left">
+    <nav>
+      <a href="wbb-athletes.html">WBB Athletes</a>
+      <a href="nil.html">NIL</a>
+      <a href="baseball-academy.html">Baseball Academy</a>
+      <a href="the-team.html">The Team</a>
+    </nav>
+  </div>
+  <a href="The FAM Empire.html" class="mark"><span class="dot"></span> THE FAM</a>
+  <div class="hdr-col right">
+    <a href="contact.html" class="hdr-contact">Contact</a>
+    <a href="contact.html" class="booking">Request Booking</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+
+    <!-- BG LINES (trapped in hero, single combined transform) -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-mover">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- Left Arcs -->
+          <circle cx="10%" cy="50%" r="35%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.25" />
+          <circle cx="10%" cy="50%" r="40%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.10" />
+          <!-- Right Arcs -->
+          <circle cx="90%" cy="50%" r="35%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.25" />
+          <circle cx="90%" cy="50%" r="40%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.10" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-top fade-up">
+        <span class="flank left">We Are</span>
+        <div class="center-image">
+          <div class="ph" id="hero-slideshow">
+            <img class="hero-slide active" src="https://picsum.photos/seed/fam-athlete-1/560/800?grayscale" alt="" />
+            <img class="hero-slide" src="https://picsum.photos/seed/fam-athlete-2/560/800?grayscale" alt="" />
+            <img class="hero-slide" src="https://picsum.photos/seed/fam-athlete-3/560/800?grayscale" alt="" />
+            <img class="hero-slide" src="https://picsum.photos/seed/fam-athlete-4/560/800?grayscale" alt="" />
+            <img class="hero-slide" src="https://picsum.photos/seed/fam-athlete-5/560/800?grayscale" alt="" />
+            <img class="hero-slide" src="https://picsum.photos/seed/fam-athlete-6/560/800?grayscale" alt="" />
+          </div>
+        </div>
+        <span class="flank right">The Fam<sup style="font-size:0.6em;vertical-align:top;">&reg;</sup></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIANT TYPOGRAPHY -->
+  <section class="giant" id="giant">
+    <h2 class="giant-text">
+      We Elevate <br>
+      Voices That <br>
+      Shape Culture: <br>
+      Building <br>
+      Influence, <br>
+      Impact, And <br>
+      Lasting Legacy.
+    </h2>
+  </section>
+
+  <!-- GOLD CARD — sits over the dark section like a physical card -->
+  <section class="gold-section">
+    <div class="gold-box fade-up">
+      <div class="title">The Fam<sup>&reg;</sup></div>
+      <p class="desc">THE FAM® IS A PREMIER SPORTS AND ENTERTAINMENT AGENCY. WE DON’T JUST MANAGE TALENT; WE ARCHITECT LEGACIES THROUGH ELITE REPRESENTATION, BRAND PARTNERSHIPS, AND GLOBAL INFLUENCE.</p>
+      <div class="rings" aria-hidden="true">
+        <span class="r a"></span>
+        <span class="r b"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHITE PRACTICES SECTION -->
+  <section class="practices">
+    <div class="practices-inner">
+      <div class="practices-grid">
+        <div class="practices-text">
+          <a href="wbb-athletes.html" class="p-line" data-preview="wbb">
+            <span class="p-name">WBB Athletes</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="nil.html" class="p-line" data-preview="nil">
+            <span class="p-name">NIL Strategy</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="the-team.html" class="p-line" data-preview="entertainers">
+            <span class="p-name">Entertainers</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="baseball-academy.html" class="p-line" data-preview="baseball">
+            <span class="p-name">Baseball</span>
+            <span class="p-mark">(+)</span>
+          </a>
+        </div>
+
+        <!-- Hover-only preview stack: each link reveals its own unique image -->
+        <div class="practices-preview" aria-hidden="true">
+          <div class="pv pv-wbb" data-key="wbb">
+            <div class="ph"></div>
+            <span class="tag-tl">WBB / Vol.IX</span>
+            <span class="tag-br">14 athletes · 2026</span>
+          </div>
+          <div class="pv pv-nil" data-key="nil">
+            <div class="ph"></div>
+            <span class="tag-tl">NIL / Hoops + FB</span>
+            <span class="tag-br">$8.4M · 2026</span>
+          </div>
+          <div class="pv pv-entertainers" data-key="entertainers">
+            <div class="ph"></div>
+            <span class="tag-tl">Entertainers / Vol.III</span>
+            <span class="tag-br">Music · Film · Stage</span>
+          </div>
+          <div class="pv pv-baseball" data-key="baseball">
+            <div class="ph"></div>
+            <span class="tag-tl">Baseball / Academy</span>
+            <span class="tag-br">DR · USA · 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="practices-caption">The FAM Empire&reg; is a full-service sports and entertainment agency with teams and offices in New York, Atlanta, Los Angeles, and the Dominican Republic.</p>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="about">
+    <div>
+      <div class="label fade-up">Philosophy</div>
+      <div class="quote text-reveal"><span class="inner">We are your <em>advocate.</em></span></div>
+      <div class="quote text-reveal" style="margin-top:12px"><span class="inner">We are your <em>strategist.</em></span></div>
+    </div>
+    <div class="body">
+      <div class="fade-up">
+        <p>You grind in the dark. You sweat for the spotlight. When raw talent hits the ceiling, you need a force multiplier.</p>
+        <p>We are an agency harnessing your raw power to generate wealth and fame that endures — beyond the contract, beyond the headline, beyond the season.
+
+
+"Women's basketball needed more exposure. I saw a space that required investment—from the middle schoolers and street ballers to the WNBA. We don't just manage players; we build diverse, global platforms for them to own their narrative." — Marcus Crenshaw, Founder / CEO</p>
+        <p style="color:rgba(255,255,255,0.5);margin-top:32px;font-size:14px;">Founded in 2019 by former professional athlete Marcus Crenshaw, The FAM Empire is an independent sports and entertainment agency representing an elite roster of athletes, artists, and cultural operators.</p>
+        <div class="sig">
+          <div>
+            <div class="name">
+</div>
+          </div>
+          <div class="role">
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="divisions" id="divisions">
+    <div class="head">
+      <div class="kicker">Featured</div>
+      <div class="rule" aria-hidden="true"></div>
+      <h2>Talent</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">001</div>
+          <div class="stats">
+            <b>MARINA MABREY</b>
+            WBB · Connecticut
+          </div>
+        </div>
+        <a href="wbb-athletes.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>WBB / 14</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">MARINA MABREY</div>
+          <div class="sub">— guard, the million-dollar standard</div>
+          <p>An elite scorer and unshakeable playmaker. Securing unprecedented, market-setting max contracts and serving as the face of the WNBA’s newest era.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">002</div>
+          <div class="stats">COURTNEY WILLIAMS
+WBB · MINNESOTA</div>
+        </div>
+        <a href="nil.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>NIL / 06</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">COURTNEY WILLIAMS</div>
+          <div class="sub">— guard, prime time performer</div>
+          <p>WNBA All-Star and walking bucket. A proven franchise cornerstone commanding multi-year max deals, continuously elevating her game and her global brand.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">003</div>
+          <div class="stats">
+            <b>Marisol De La Cruz</b>
+            MLB · Tampa Bay
+          </div>
+        </div>
+        <a href="baseball-academy.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>MLB / 09</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">Marisol De La Cruz</div>
+          <div class="sub">— shortstop, academy alumna</div>
+          <p>From the Dominican Republic to the show. The first signing out of the FAM Baseball Academy and a Rookie of the Year favorite for 2026.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST ARTICLES -->
+  <section class="articles" id="articles">
+    <div class="head">
+      <div class="kicker">Latest</div>
+      <h2>Articles</h2>
+    </div>
+
+    <div class="article-list">
+      <!-- 1 — image left, text right -->
+      <a class="article" data-side="right" href="#">
+        <div class="article-image">
+          <div class="ph" style="background-image:url('https://picsum.photos/seed/fam-article-1/900/1100?grayscale')"></div>
+        </div>
+        <div class="article-body">
+          <h3 class="article-title">Why women's basketball is the most undervalued asset in sports.</h3>
+          <div class="article-tags">
+            <span>WBB</span>
+            <span>Industry Trends &amp; Insights</span>
+            <span>Editorial</span>
+          </div>
+          <span class="read-pill"><span class="read-label">Read</span></span>
+        </div>
+      </a>
+
+      <!-- 2 — text left, image right -->
+      <a class="article" data-side="left" href="#">
+        <div class="article-image">
+          <div class="ph" style="background-image:url('https://picsum.photos/seed/fam-article-2/900/1100?grayscale')"></div>
+        </div>
+        <div class="article-body">
+          <h3 class="article-title">Inside the contract that reset the WNBA market.</h3>
+          <div class="article-tags">
+            <span>Deals</span>
+            <span>NIL</span>
+            <span>Strategy</span>
+          </div>
+          <span class="read-pill"><span class="read-label">Read</span></span>
+        </div>
+      </a>
+
+      <!-- 3 — image left, text right -->
+      <a class="article" data-side="right" href="#">
+        <div class="article-image">
+          <div class="ph" style="background-image:url('https://picsum.photos/seed/fam-article-3/900/1100?grayscale')"></div>
+        </div>
+        <div class="article-body">
+          <h3 class="article-title">From the DR to the show: scouting the next generation.</h3>
+          <div class="article-tags">
+            <span>Baseball</span>
+            <span>Academy</span>
+            <span>Pipeline</span>
+          </div>
+          <span class="read-pill"><span class="read-label">Read</span></span>
+        </div>
+      </a>
+
+      <!-- 4 — text left, image right -->
+      <a class="article" data-side="left" href="#">
+        <div class="article-image">
+          <div class="ph" style="background-image:url('https://picsum.photos/seed/fam-article-4/900/1100?grayscale')"></div>
+        </div>
+        <div class="article-body">
+          <h3 class="article-title">What brands look for when casting entertainers.</h3>
+          <div class="article-tags">
+            <span>Entertainment</span>
+            <span>Casting</span>
+            <span>Brand Partnerships</span>
+          </div>
+          <span class="read-pill"><span class="read-label">Read</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ROSTER NAMES -->
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="cols">
+    <div class="col brand">
+      <div class="word">The FAM Empire,</div>
+      <p>An independent agency engineering sport, entertainment, and cultural careers that endure beyond the spotlight.</p>
+      <div class="addr">
+        140 Lafayette St, Fl. 6 — New York<br>
+        1240 Peachtree NE — Atlanta<br>
+        9255 Sunset Blvd — Los Angeles
+      </div>
+    </div>
+    <div class="col">
+      <h4>Talent</h4>
+      <ul>
+        <li><a href="wbb-athletes.html">WBB Athletes</a></li>
+        <li><a href="nil.html">NIL (Hoops/FB)</a></li>
+        <li><a href="baseball-academy.html">Baseball Academy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Agency</h4>
+      <ul>
+        <li><a href="the-team.html">The Team</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="contact.html">Request Booking</a></li>
+        <li><a href="mailto:office@thefamempire.co">office@thefamempire.co</a></li>
+        <li><a href="#">+1 212 555 0140</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="massive" aria-hidden="true">FAM</div>
+
+  <div class="legal">
+    <div>© 2026 The FAM Empire. All rights reserved.</div>
+    <div>SAG-AFTRA franchised · WBCA member</div>
+    <div>NY / ATL / LA / DR</div>
+  </div>
+</footer>
+
+<script>
+  // ============ Smooth heavy scroll (Lenis) + GSAP ScrollTrigger ============
+  (function(){
+    if(typeof Lenis === 'undefined' || typeof gsap === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    var lenis = new Lenis({
+      duration: 1.4,
+      easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis; // expose for other scripts
+
+    // ---- Reusable: split letters with per-letter masks (one-time) ----
+    function splitLetters(el, opts){
+      if(!el || el.dataset.split === '1') {
+        return Array.prototype.slice.call(el.querySelectorAll('.lt'));
+      }
+      opts = opts || {};
+      var text = el.textContent;
+      el.textContent = '';
+      el.dataset.split = '1';
+      el.style.display = 'block';
+      var letters = [];
+      for(var i = 0; i < text.length; i++){
+        var ch = text[i];
+        var mask = document.createElement('span');
+        mask.className = 'lt-mask';
+        mask.style.display = 'inline-block';
+        mask.style.overflow = 'hidden';
+        mask.style.verticalAlign = 'baseline';
+        mask.style.lineHeight = '1.05';
+        mask.style.paddingTop = '0.08em';
+        mask.style.paddingBottom = '0.04em';
+        mask.style.marginTop = '-0.08em';
+        mask.style.marginBottom = '-0.04em';
+        if(opts.italic){
+          mask.style.paddingRight = '0.06em';
+          mask.style.paddingLeft = '0.02em';
+        }
+        var inner = document.createElement('span');
+        inner.className = 'lt';
+        inner.style.display = 'inline-block';
+        inner.style.willChange = 'transform,opacity,filter';
+        inner.textContent = ch === ' ' ? '\u00A0' : ch;
+        mask.appendChild(inner);
+        el.appendChild(mask);
+        letters.push(inner);
+      }
+      return letters;
+    }
+
+    // ---- Reusable: editorial letter-reveal entry for a section's .head ----
+    function bindHeadReveal(sectionSelector){
+      var head = document.querySelector(sectionSelector + ' .head');
+      if(!head) return;
+      var kicker = head.querySelector('.kicker');
+      var h2     = head.querySelector('h2');
+      var kLetters = splitLetters(kicker, { italic: true });
+      var hLetters = splitLetters(h2,     { italic: false });
+
+      gsap.set(kLetters, { yPercent: 140, rotate: 8, skewX: -8, opacity: 0, filter: 'blur(14px)', transformOrigin: '50% 100%' });
+      gsap.set(hLetters, { yPercent: 140, scaleY: 1.45, opacity: 0, filter: 'blur(18px)', transformOrigin: '50% 100%' });
+
+      var entry = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionSelector,
+          start: 'top 78%',
+          end: 'top 30%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+      entry.to(kLetters, {
+        yPercent: 0, rotate: 0, skewX: 0, opacity: 1, filter: 'blur(0px)',
+        duration: 1.35, ease: 'expo.out',
+        stagger: { each: 0.05, from: 'start' }
+      })
+      .to(hLetters, {
+        yPercent: 0, scaleY: 1, opacity: 1, filter: 'blur(0px)',
+        duration: 1.55, ease: 'expo.out',
+        stagger: { each: 0.06, from: 'center' }
+      }, '-=1.05');
+
+      // Slow vertical drift through the whole section
+      gsap.fromTo(head, { y: 80 }, {
+        y: -80, ease: 'none',
+        scrollTrigger: { trigger: sectionSelector, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      // Subtle horizontal float — both lines drift together
+      gsap.fromTo(kicker, { x: -14 }, {
+        x: 14, ease: 'none',
+        scrollTrigger: { trigger: sectionSelector, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      gsap.fromTo(h2, { x: -14 }, {
+        x: 14, ease: 'none',
+        scrollTrigger: { trigger: sectionSelector, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    }
+
+    // Featured Talent — exotic editorial letter reveal + card reveals
+    function bindTitleScroll(){
+      bindHeadReveal('.divisions');
+      bindHeadReveal('.articles');
+
+      // ============ Articles: per-row editorial reveal ============
+      document.querySelectorAll('.articles .article').forEach(function(article, i){
+        var image = article.querySelector('.article-image');
+        var body  = article.querySelector('.article-body');
+        var side  = article.getAttribute('data-side'); // 'right' = text right, image left
+
+        if(image){
+          gsap.fromTo(image, {
+            clipPath: 'inset(100% 0% 0% 0%)',
+            scale: 1.08
+          }, {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            scale: 1,
+            ease: 'expo.out',
+            duration: 1.5,
+            scrollTrigger: {
+              trigger: article,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        }
+        if(body){
+          // Body slides in from the opposite side of the image
+          var fromX = side === 'right' ? 60 : -60;
+          gsap.fromTo(body, { x: fromX, opacity: 0 }, {
+            x: 0, opacity: 1,
+            duration: 1.2, ease: 'expo.out',
+            scrollTrigger: {
+              trigger: article,
+              start: 'top 78%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        }
+      });
+
+      var head = document.querySelector('.divisions .head');
+      if(!head) return;
+
+      // ============ Luxury per-card reveal + image parallax ============
+      document.querySelectorAll('.divisions .card').forEach(function(card){
+        var image = card.querySelector('.image');
+        var ph    = card.querySelector('.image .ph');
+        var meta  = card.querySelector('.meta');
+        var top   = card.querySelector('.top');
+
+        // Image: clip-path reveal + slow zoom as it enters
+        if(image){
+          gsap.fromTo(image, {
+            clipPath: 'inset(100% 0% 0% 0%)',
+            scale: 1.08
+          }, {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            scale: 1,
+            ease: 'expo.out',
+            duration: 1.6,
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        }
+
+        // Image inner parallax — slides up slowly relative to its frame
+        if(ph){
+          gsap.fromTo(ph, { y: '-6%' }, {
+            y: '6%',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
+        }
+
+        // Meta + top: stagger up
+        if(meta){
+          var bits = meta.children;
+          gsap.fromTo(bits, { y: 60, opacity: 0 }, {
+            y: 0, opacity: 1,
+            duration: 1.2,
+            ease: 'expo.out',
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        }
+        if(top){
+          gsap.fromTo(top, { y: 30, opacity: 0 }, {
+            y: 0, opacity: 1,
+            duration: 1, ease: 'expo.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse'
+            }
+          });
+        }
+      });
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', bindTitleScroll);
+    } else {
+      bindTitleScroll();
+    }
+  })();
+
+  // Counter
+  (function(){
+    var el = document.getElementById('count');
+    if(!el) return;
+    var n = 0;
+    var dur = 1900;
+    var start = performance.now();
+    function tick(t){
+      var p = Math.min(1,(t-start)/dur);
+      var v = Math.floor(p*100);
+      el.textContent = v + '%';
+      if(p<1) requestAnimationFrame(tick);
+      else el.textContent = '100%';
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // Smart-sticky header — hide on scroll-down, show on scroll-up
+  (function(){
+    var header = document.getElementById('site-header');
+    if(!header) return;
+    var lastY = 0;
+    var HIDE_THRESHOLD = 8; // px of down-scroll before hiding
+    var TOP_GRACE = 80;     // never hide while near the very top
+
+    function onScroll(scrollY){
+      var y = scrollY != null ? scrollY : (window.scrollY || 0);
+      var dy = y - lastY;
+
+      if(y <= TOP_GRACE){
+        header.classList.remove('is-hidden');
+      } else if(dy > HIDE_THRESHOLD){
+        header.classList.add('is-hidden');
+      } else if(dy < -HIDE_THRESHOLD/2){
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
+    }
+
+    function bind(){
+      if(window.__lenis && typeof window.__lenis.on === 'function'){
+        window.__lenis.on('scroll', function(e){ onScroll(e.scroll); });
+      } else {
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+          if(!ticking){
+            window.requestAnimationFrame(function(){ onScroll(); ticking = false; });
+            ticking = true;
+          }
+        }, { passive:true });
+      }
+    }
+    // Lenis may initialize slightly after this script — poll briefly
+    if(window.__lenis) bind();
+    else {
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        if(window.__lenis || tries > 40){
+          clearInterval(iv);
+          bind();
+        }
+      }, 50);
+    }
+  })();
+
+  // Hero fade-out on scroll — image + flanks dissolve as user scrolls past
+  (function(){
+    var hero = document.getElementById('hero');
+    if(!hero) return;
+    var inner = hero.querySelector('.hero-inner');
+    if(!inner) return;
+
+    function update(){
+      var rect = hero.getBoundingClientRect();
+      var h = rect.height || window.innerHeight;
+      var p = Math.max(0, Math.min(1, -rect.top / (h * 0.7)));
+      var eased = p * p;
+      inner.style.opacity = String(1 - eased);
+      inner.style.transform = 'translateY(' + (-eased * 80) + 'px) scale(' + (1 - eased * 0.06) + ')';
+    }
+
+    function bind(){
+      if(window.__lenis && typeof window.__lenis.on === 'function'){
+        window.__lenis.on('scroll', update);
+      } else {
+        var ticking = false;
+        window.addEventListener('scroll', function(){
+          if(!ticking){
+            window.requestAnimationFrame(function(){ update(); ticking = false; });
+            ticking = true;
+          }
+        }, { passive:true });
+      }
+      update();
+    }
+    if(window.__lenis) bind();
+    else {
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        if(window.__lenis || tries > 40){
+          clearInterval(iv);
+          bind();
+        }
+      }, 50);
+    }
+  })();
+
+  // Intersection-based reveal
+  (function(){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+
+    document.querySelectorAll('.text-reveal, .fade-up').forEach(function(el){
+      io.observe(el);
+    });
+
+    // Stagger any text-reveal siblings (e.g., giant lines) by index
+    document.querySelectorAll('.giant .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (0.05 + i*0.10) + 's';
+    });
+    document.querySelectorAll('.philosophy .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.18) + 's';
+    });
+    document.querySelectorAll('.cta .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.14) + 's';
+    });
+  })();
+
+  // Hero BG: ONE element, combined mouse-translate + scroll-rotate transform
+  (function(){
+    var mover = document.querySelector('.hero-bg-mover');
+    if(!mover) return;
+
+    var mx = 0, my = 0, tx = 0, ty = 0, scrollY = 0, raf = null;
+    var STRENGTH = 36;
+
+    function apply(){
+      raf = null;
+      // ease mouse target
+      tx += (mx - tx) * 0.12;
+      ty += (my - ty) * 0.12;
+      var rot = scrollY * 0.05;
+      mover.style.transform =
+        'translate(calc(-50% + ' + tx.toFixed(2) + 'px), calc(-50% + ' + ty.toFixed(2) + 'px)) rotate(' + rot.toFixed(3) + 'deg)';
+      if(Math.abs(mx - tx) > 0.1 || Math.abs(my - ty) > 0.1){
+        raf = requestAnimationFrame(apply);
+      }
+    }
+    function schedule(){ if(!raf) raf = requestAnimationFrame(apply); }
+
+    function onMove(e){
+      var cx = window.innerWidth / 2;
+      var cy = window.innerHeight / 2;
+      mx = -((e.clientX - cx) / cx) * STRENGTH;
+      my = -((e.clientY - cy) / cy) * STRENGTH;
+      schedule();
+    }
+    function onScroll(){
+      scrollY = window.scrollY || 0;
+      schedule();
+    }
+
+    window.addEventListener('mousemove', onMove, {passive:true});
+    window.addEventListener('mouseleave', function(){ mx = 0; my = 0; schedule(); });
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    onScroll();
+    apply();
+  })();
+
+  // Subpage BG: keep the global .bg-lines scroll rotation (no-op on homepage)
+  (function(){
+    var svg = document.querySelector('.bg-lines svg');
+    if(!svg) return;
+    var raf = null;
+    function apply(){
+      raf = null;
+      var maxY = (document.body.scrollHeight - window.innerHeight) || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / maxY));
+      var rot = p * 90;
+      svg.style.transform = 'translate(-50%,-50%) rotate(' + rot.toFixed(3) + 'deg)';
+    }
+    function onScroll(){ if(!raf) raf = requestAnimationFrame(apply); }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    apply();
+  })();
+
+  // Hero slideshow: cycle through B&W athlete images
+  (function(){
+    var slides = document.querySelectorAll('#hero-slideshow .hero-slide');
+    if(slides.length < 2) return;
+    var idx = 0;
+    setInterval(function(){
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 1200);
+  })();
+
+  // Practices: each .p-line reveals its own unique preview image on hover
+  (function(){
+    var lines = document.querySelectorAll('.p-line[data-preview]');
+    var previews = document.querySelectorAll('.practices-preview .pv');
+    if(!lines.length || !previews.length) return;
+    function show(key){
+      previews.forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-key') === key);
+      });
+    }
+    function clear(){
+      previews.forEach(function(p){ p.classList.remove('active'); });
+    }
+    lines.forEach(function(line){
+      var key = line.getAttribute('data-preview');
+      line.addEventListener('mouseenter', function(){ show(key); });
+      line.addEventListener('focus', function(){ show(key); });
+    });
+    var textBlock = document.querySelector('.practices-text');
+    if(textBlock){
+      textBlock.addEventListener('mouseleave', clear);
+    }
+  })();
+
+  // Remove loader from DOM after animation (so it cannot block)
+  setTimeout(function(){
+    var l = document.getElementById('loader');
+    if(l) l.style.display='none';
+  }, 3200);
+</script>
+
+</body>
+</html>

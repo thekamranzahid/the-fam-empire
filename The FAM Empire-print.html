@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>THE FAM EMPIRE — Sports · Entertainment · Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ============== PRINT STYLES ============== */
+  @page { size: A4 portrait; margin: 0.5cm; }
+
+  /* Always-on tweaks so the on-screen preview also looks correct */
+  #loader { display: none !important; }
+  header.site { position: static !important; mix-blend-mode: normal !important; }
+
+  html, body { background: #070707; }
+  body { overflow-x: visible; }
+
+  /* The hero BG mover relies on JS to position itself; force a static centered fallback */
+  .hero-bg-mover {
+    transform: translate(-50%, -50%) !important;
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
+  @media print {
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    html, body { background: #070707 !important; }
+
+    /* Reveal animations: force final state */
+    .text-reveal > .inner { transform: none !important; opacity: 1 !important; }
+    .fade-up { opacity: 1 !important; transform: none !important; }
+
+    /* Kill the loader entirely */
+    #loader { display: none !important; }
+
+    /* Header stays at top, no fixed positioning, no blend modes */
+    header.site {
+      position: static !important;
+      mix-blend-mode: normal !important;
+      padding: 16px 24px !important;
+    }
+    header.site .booking { color: #D4C39B !important; }
+
+    /* Section break control — each major section on its own page */
+    section.hero,
+    section.practices,
+    section.philosophy,
+    section.divisions,
+    footer.site {
+      break-before: page;
+      page-break-before: always;
+      break-inside: avoid-page;
+    }
+    section.hero { break-before: auto; page-break-before: auto; }
+
+    /* Hero — keep it tight to one page */
+    .hero {
+      min-height: auto !important;
+      padding: 24px 24px 32px !important;
+      page-break-inside: avoid;
+    }
+    .hero .stack { gap: 0; }
+    .hero h1.line { font-size: 7vw !important; line-height: 0.9 !important; }
+    .hero .center-image { width: 180px !important; height: 240px !important; }
+    .hero-top { margin-bottom: 20px !important; }
+    .gold-box { margin-top: 24px !important; padding: 24px 24px !important; max-width: 320px !important; }
+    .gold-box .title { font-size: 32px !important; }
+    .gold-box .rings { display: none !important; }
+
+    /* Hero BG static and crisp for print */
+    .hero-bg { overflow: hidden !important; }
+    .hero-bg-mover {
+      position: absolute !important;
+      top: 50% !important; left: 50% !important;
+      transform: translate(-50%, -50%) rotate(0deg) !important;
+      width: 100% !important; height: 100% !important;
+    }
+
+    /* Practices section — white page */
+    .practices {
+      min-height: auto !important;
+      padding: 48px 32px !important;
+      background: #F4F4F4 !important;
+      color: #070707 !important;
+      page-break-inside: avoid;
+    }
+    .practices-inner { gap: 32px !important; }
+    .p-line .p-name { font-size: 8vw !important; }
+    /* Re-flow the overlapping image into a normal column for print */
+    .practices-grid { display: grid !important; grid-template-columns: 1.4fr 1fr !important; gap: 40px !important; align-items: center !important; }
+    .practices-text { padding-right: 0 !important; }
+    .practices-image {
+      position: static !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      max-height: 60vh !important;
+      margin-top: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Philosophy */
+    .philosophy { margin-top: 48px !important; padding: 24px 32px !important; }
+    .philosophy .quote { font-size: 44px !important; }
+
+    /* Divisions */
+    .divisions { margin-top: 48px !important; padding: 24px 32px !important; }
+    .divisions .head h2 { font-size: 88px !important; }
+    .divisions .grid { gap: 24px !important; margin-top: 32px !important; }
+    .card { break-inside: avoid; page-break-inside: avoid; }
+    .card .meta p { font-size: 12px !important; }
+
+    /* Footer */
+    footer.site { margin-top: 48px !important; padding: 32px 0 16px !important; }
+    footer.site .massive { font-size: 22vw !important; margin-top: 32px !important; }
+
+    /* Disable hover-only animations for paper */
+    .card .image:hover .ph { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loader" aria-hidden="true">
+  <div class="label-top">Est. MMXXVI · The FAM Empire</div>
+  <div class="ring-wrap">
+    <div class="ring a"></div>
+    <div class="ring b"></div>
+    <div class="center-mark"></div>
+  </div>
+  <div class="count" id="count">0%</div>
+  <div class="label">Building Influence — Impact — Legacy</div>
+</div>
+
+<!-- HEADER -->
+<header class="site">
+  <a href="The FAM Empire.html" class="mark"><span class="dot"></span> THE FAM</a>
+  <nav>
+    <a href="wbb-athletes.html">WBB Athletes</a>
+    <a href="nil.html">NIL <span class="navsub">(Hoops/FB)</span></a>
+    <a href="baseball-academy.html">Baseball Academy</a>
+    <a href="the-team.html">The Team</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a href="contact.html" class="booking">Request Booking</a>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <!-- BG LINES (trapped in hero, single combined transform) -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-mover">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- Left Arcs -->
+          <circle cx="10%" cy="50%" r="35%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.25" />
+          <circle cx="10%" cy="50%" r="40%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.10" />
+          <!-- Right Arcs -->
+          <circle cx="90%" cy="50%" r="35%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.25" />
+          <circle cx="90%" cy="50%" r="40%" stroke="#D4C39B" fill="none" stroke-width="1" opacity="0.10" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="stack">
+
+      <div class="hero-top fade-up">
+        <span class="flank left">We Are</span>
+        <div class="center-image">
+          <div class="ph"></div>
+        </div>
+        <span class="flank right">The Fam<sup style="font-size:0.6em;vertical-align:top;">&reg;</sup></span>
+      </div>
+
+      <div class="text-block">
+        <div class="row"><h1 class="line text-reveal"><span class="inner">We Elevate Voices</span></h1></div>
+        <div class="row"><h1 class="line text-reveal"><span class="inner">That Shape Culture.</span></h1></div>
+        <div class="row"><h1 class="line text-reveal"><span class="inner">Building Influence,</span></h1></div>
+        <div class="row"><h1 class="line text-reveal"><span class="inner">Impact, And</span></h1></div>
+        <div class="row"><h1 class="line text-reveal"><span class="inner">Lasting Legacy.</span></h1></div>
+      </div>
+
+      <div class="gold-box fade-up">
+        <div class="title">The Fam<sup>&reg;</sup></div>
+        <p class="desc">The Fam&reg; is a culture-first talent management agency elevating talent through brand partnerships, creative growth, and global influence.</p>
+        <div class="rings" aria-hidden="true">
+          <span class="r a"></span>
+          <span class="r b"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHITE PRACTICES SECTION -->
+  <section class="practices">
+    <div class="practices-inner">
+      <div class="practices-meta">
+        <div class="kicker">N°02 — Practices</div>
+        <div class="year">2026</div>
+      </div>
+
+      <div class="practices-grid">
+        <div class="practices-text">
+          <a href="wbb-athletes.html" class="p-line">
+            <span class="p-name">WBB Athletes</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="nil.html" class="p-line">
+            <span class="p-name">NIL Strategy</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="the-team.html" class="p-line">
+            <span class="p-name">Entertainers</span>
+            <span class="p-mark">(+)</span>
+          </a>
+          <a href="baseball-academy.html" class="p-line">
+            <span class="p-name">Baseball</span>
+            <span class="p-mark">(+)</span>
+          </a>
+        </div>
+
+        <div class="practices-image fade-up">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="tag-tl">FAM® / Vol.IX</span>
+            <span class="tag-br">Subject 042 — 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="practices-foot">
+        <div class="practices-foot-l">Four practices. One standard.</div>
+        <div class="practices-foot-r">— Independent · Woman-led · Est. 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="about">
+    <div>
+      <div class="label fade-up">Philosophy</div>
+      <div class="quote text-reveal"><span class="inner">We are your <em>advocate.</em></span></div>
+      <div class="quote text-reveal" style="margin-top:12px"><span class="inner">We are your <em>strategist.</em></span></div>
+    </div>
+    <div class="body">
+      <div class="fade-up">
+        <p>You grind in the dark. You sweat for the spotlight. When raw talent hits the ceiling, you need a force multiplier.</p>
+        <p>We are an agency harnessing your raw power to generate wealth and fame that endures — beyond the contract, beyond the headline, beyond the season.</p>
+        <p style="color:rgba(255,255,255,0.5);margin-top:32px;font-size:14px;">Founded in 2018, The FAM Empire is an independent, woman-led agency representing a deliberately small roster of athletes, artists, and cultural operators across four continents.</p>
+        <div class="sig">
+          <div>
+            <div class="name">— A. Marshall</div>
+          </div>
+          <div class="role">Founder / Principal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="divisions" id="divisions" style="margin-top:160px">
+    <div class="head">
+      <div class="kicker fade-up">Featured</div>
+      <h2 class="text-reveal"><span class="inner">Talent</span></h2>
+    </div>
+
+    <div class="grid">
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">001</div>
+          <div class="stats">
+            <b>Imani Walker-Reyes</b>
+            WBB · Connecticut
+          </div>
+        </div>
+        <a href="wbb-athletes.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>WBB / 14</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">Imani Walker-Reyes</div>
+          <div class="sub">— point guard, the new game</div>
+          <p>National Player of the Year nominee. Three signature partnerships closed before her senior season. A face of the next decade in women's basketball.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">002</div>
+          <div class="stats">
+            <b>Aaliyah Mensah</b>
+            NIL · South Carolina
+          </div>
+        </div>
+        <a href="nil.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>NIL / 06</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">Aaliyah Mensah</div>
+          <div class="sub">— forward, household name in the making</div>
+          <p>A class-of-2025 commit turned cover athlete. $1.4M in NIL value across category-exclusive deals with Adidas, Charlotte Tilbury, and Audemars.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card fade-up">
+        <div class="top">
+          <div class="num">003</div>
+          <div class="stats">
+            <b>Marisol De La Cruz</b>
+            MLB · Tampa Bay
+          </div>
+        </div>
+        <a href="baseball-academy.html" class="image">
+          <div class="ph">
+            <span class="silhouette"></span>
+            <span class="label"><span>MLB / 09</span><span>2026</span></span>
+          </div>
+        </a>
+        <div class="meta">
+          <div class="title">Marisol De La Cruz</div>
+          <div class="sub">— shortstop, academy alumna</div>
+          <p>From the Dominican Republic to the show. The first signing out of the FAM Baseball Academy and a Rookie of the Year favorite for 2026.</p>
+          <div class="more"><span>View Roster</span><span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROSTER NAMES -->
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="cols">
+    <div class="col brand">
+      <div class="word">The FAM Empire,</div>
+      <p>An independent, woman-led agency engineering sport, entertainment, and cultural careers that endure beyond the spotlight.</p>
+      <div class="addr">
+        140 Lafayette St, Fl. 6 — New York<br>
+        1240 Peachtree NE — Atlanta<br>
+        9255 Sunset Blvd — Los Angeles
+      </div>
+    </div>
+    <div class="col">
+      <h4>Talent</h4>
+      <ul>
+        <li><a href="wbb-athletes.html">WBB Athletes</a></li>
+        <li><a href="nil.html">NIL (Hoops/FB)</a></li>
+        <li><a href="baseball-academy.html">Baseball Academy</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Agency</h4>
+      <ul>
+        <li><a href="the-team.html">The Team</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="contact.html">Request Booking</a></li>
+        <li><a href="mailto:office@thefamempire.co">office@thefamempire.co</a></li>
+        <li><a href="#">+1 212 555 0140</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="massive" aria-hidden="true">FAM</div>
+
+  <div class="legal">
+    <div>© 2026 The FAM Empire. All rights reserved.</div>
+    <div>SAG-AFTRA franchised · WBCA member</div>
+    <div>NY / ATL / LA / DR</div>
+  </div>
+</footer>
+
+<script>
+  // Counter
+  (function(){
+    var el = document.getElementById('count');
+    if(!el) return;
+    var n = 0;
+    var dur = 1900;
+    var start = performance.now();
+    function tick(t){
+      var p = Math.min(1,(t-start)/dur);
+      var v = Math.floor(p*100);
+      el.textContent = v + '%';
+      if(p<1) requestAnimationFrame(tick);
+      else el.textContent = '100%';
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // Intersection-based reveal
+  (function(){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+
+    document.querySelectorAll('.text-reveal, .fade-up').forEach(function(el){
+      io.observe(el);
+    });
+
+    // Stagger any text-reveal siblings (e.g., hero lines) by index
+    document.querySelectorAll('.hero .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (0.1 + i*0.12) + 's';
+    });
+    document.querySelectorAll('.philosophy .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.18) + 's';
+    });
+    document.querySelectorAll('.cta .text-reveal').forEach(function(el, i){
+      el.querySelector('.inner').style.transitionDelay = (i*0.14) + 's';
+    });
+  })();
+
+  // Hero BG: ONE element, combined mouse-translate + scroll-rotate transform
+  (function(){
+    var mover = document.querySelector('.hero-bg-mover');
+    if(!mover) return;
+
+    var mx = 0, my = 0, tx = 0, ty = 0, scrollY = 0, raf = null;
+    var STRENGTH = 36;
+
+    function apply(){
+      raf = null;
+      // ease mouse target
+      tx += (mx - tx) * 0.12;
+      ty += (my - ty) * 0.12;
+      var rot = scrollY * 0.05;
+      mover.style.transform =
+        'translate(calc(-50% + ' + tx.toFixed(2) + 'px), calc(-50% + ' + ty.toFixed(2) + 'px)) rotate(' + rot.toFixed(3) + 'deg)';
+      if(Math.abs(mx - tx) > 0.1 || Math.abs(my - ty) > 0.1){
+        raf = requestAnimationFrame(apply);
+      }
+    }
+    function schedule(){ if(!raf) raf = requestAnimationFrame(apply); }
+
+    function onMove(e){
+      var cx = window.innerWidth / 2;
+      var cy = window.innerHeight / 2;
+      mx = -((e.clientX - cx) / cx) * STRENGTH;
+      my = -((e.clientY - cy) / cy) * STRENGTH;
+      schedule();
+    }
+    function onScroll(){
+      scrollY = window.scrollY || 0;
+      schedule();
+    }
+
+    window.addEventListener('mousemove', onMove, {passive:true});
+    window.addEventListener('mouseleave', function(){ mx = 0; my = 0; schedule(); });
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    onScroll();
+    apply();
+  })();
+
+  // Subpage BG: keep the global .bg-lines scroll rotation (no-op on homepage)
+  (function(){
+    var svg = document.querySelector('.bg-lines svg');
+    if(!svg) return;
+    var raf = null;
+    function apply(){
+      raf = null;
+      var maxY = (document.body.scrollHeight - window.innerHeight) || 1;
+      var p = Math.min(1, Math.max(0, window.scrollY / maxY));
+      var rot = p * 90;
+      svg.style.transform = 'translate(-50%,-50%) rotate(' + rot.toFixed(3) + 'deg)';
+    }
+    function onScroll(){ if(!raf) raf = requestAnimationFrame(apply); }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll, {passive:true});
+    apply();
+  })();
+
+  // Remove loader from DOM after animation (so it cannot block)
+  setTimeout(function(){
+    var l = document.getElementById('loader');
+    if(l) l.style.display='none';
+  }, 3200);
+
+  // Auto-print: wait for fonts + a settle delay, then trigger the print dialog
+  (function(){
+    var l = document.getElementById('loader');
+    if(l) l.parentNode.removeChild(l);
+    function go(){ setTimeout(function(){ window.print(); }, 500); }
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){
+        if(document.readyState === 'complete') go();
+        else window.addEventListener('load', go);
+      });
+    } else if(document.readyState === 'complete'){
+      go();
+    } else {
+      window.addEventListener('load', go);
+    }
+  })();
+</script>
+
+</body>
+</html>
